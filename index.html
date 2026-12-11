@@ -5,58 +5,173 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Тревога РФ</title>
+
+<link rel="stylesheet"
+href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+
 <style>
+* { box-sizing: border-box; }
+
 body {
   margin: 0;
-  background: #0b1120;
+  background: #080d17;
   color: #e2e8f0;
   font-family: Arial, sans-serif;
 }
+
 header {
-  padding: 22px;
+  padding: 20px;
   background: #111827;
-  border-bottom: 1px solid #334155;
+  border-bottom: 1px solid #263244;
 }
-h1 { margin: 0; color: #f59e0b; }
-main { padding: 16px; }
+
+h1 {
+  margin: 0;
+  font-size: 25px;
+  color: #f59e0b;
+}
+
+h2 { font-size: 17px; }
+
+small { color: #94a3b8; }
+
+main { padding: 12px; }
+
 section {
   background: #111827;
-  border: 1px solid #334155;
+  border: 1px solid #263244;
   border-radius: 14px;
-  padding: 18px;
-  margin-bottom: 16px;
+  padding: 15px;
+  margin-bottom: 12px;
 }
-small { color: #94a3b8; }
+
+#map {
+  height: 55vh;
+  min-height: 300px;
+  border-radius: 10px;
+  background: #101827;
+}
+
+.legend {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  font-size: 12px;
+  margin-top: 16px;
+}
+
+.source {
+  display: flex;
+  justify-content: space-between;
+  padding: 13px 0;
+  border-bottom: 1px solid #263244;
+  font-size: 14px;
+}
+
+.status { color: #94a3b8; }
+
+.demo {
+  color: #f59e0b;
+  font-size: 12px;
+  margin-top: 10px;
+}
+
+footer {
+  padding: 20px;
+  text-align: center;
+  font-size: 12px;
+  color: #64748b;
+}
 </style>
 </head>
+
 <body>
+
 <header>
-<h1>🛡 ТРЕВОГА РФ</h1>
-<p>Гражданские оповещения</p>
-<small>Демонстрационная версия</small>
+  <h1>🛡 ТРЕВОГА РФ</h1>
+  <p>Гражданские оповещения</p>
+  <div class="demo">
+    ● ДЕМОНСТРАЦИОННАЯ ВЕРСИЯ
+  </div>
 </header>
+
 <main>
+
 <section>
-<h2>🗺 Карта регионов</h2>
-<p>Карта пока не подключена.</p>
-<p>🟠 Опасность БПЛА</p>
-<p>🔴 Ракетная опасность</p>
-<p>🟣 Комбинированная опасность</p>
-<p>🟢 Официальный отбой</p>
-<p>⚪ Нет актуальных данных</p>
+  <h2>Карта регионов</h2>
+
+  <div id="map"></div>
+
+  <div class="legend">
+    <span>🟠 Опасность БПЛА</span>
+    <span>🔴 Ракетная опасность</span>
+    <span>🟣 Обе опасности</span>
+    <span>🟢 Официальный отбой</span>
+    <span>⚪ Нет данных</span>
+  </div>
+
+  <p><small>
+    Реальные предупреждения не подключены.
+    Отсутствие данных не означает безопасность.
+  </small></p>
 </section>
+
 <section>
-<h2>📡 Источники информации</h2>
-<p>МЧС России — не подключён</p>
-<p>ВРВ — не подключён</p>
-<p>Локатор России — не подключён</p>
+  <h2>📡 Источники информации</h2>
+
+  <div class="source">
+    <span>МЧС России</span>
+    <span class="status">Не подключён</span>
+  </div>
+
+  <div class="source">
+    <span>ВРВ</span>
+    <span class="status">Не подключён</span>
+  </div>
+
+  <div class="source">
+    <span>Локатор России</span>
+    <span class="status">Не подключён</span>
+  </div>
 </section>
+
 <section>
-<h2>🔔 Лента оповещений</h2>
-<p>Источники пока не подключены.</p>
-<small>Сервис не заменяет официальные
-системы оповещения.</small>
+  <h2>🔔 Лента оповещений</h2>
+  <small>Источники пока не подключены.</small>
 </section>
+
+<section>
+  <h2>✈ Telegram-бот</h2>
+  <small>В разработке</small>
+</section>
+
 </main>
+
+<footer>
+  Тревога РФ © 2026<br>
+  Независимый демонстрационный проект.
+  Не заменяет официальные оповещения.
+</footer>
+
+<script
+src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js">
+</script>
+
+<script>
+const map = L.map('map', {
+  zoomControl: true,
+  minZoom: 2,
+  maxZoom: 12
+}).setView([61, 90], 3);
+
+L.tileLayer(
+  'https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png',
+  {
+    attribution: '&copy; OpenStreetMap &copy; CARTO',
+    maxZoom: 19
+  }
+).addTo(map);
+</script>
+
 </body>
 </html>
