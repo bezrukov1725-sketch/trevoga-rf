@@ -7,9 +7,7 @@
 <meta name="theme-color" content="#080d17">
 <title>Тревога РФ</title>
 
-<link rel="stylesheet"
-href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
-
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"></script>
 
 <style>
@@ -88,13 +86,6 @@ main {
   padding: 10px 0 16px;
 }
 
-.demo-dot {
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background: var(--accent);
-}
-
 section {
   background: var(--panel);
   border: 1px solid var(--border);
@@ -165,18 +156,11 @@ button {
 .green { background: #22c55e; }
 .gray { background: #64748b; }
 
-#map-status {
-  color: var(--muted);
-  font-size: 11px;
-  line-height: 1.6;
-  margin: 12px 0;
-}
-
-.notice {
+#map-status, .notice {
   color: var(--muted);
   font-size: 11px;
   line-height: 1.7;
-  margin-top: 16px;
+  margin-top: 14px;
 }
 
 .empty {
@@ -308,7 +292,7 @@ a {
   margin-top: 12px;
 }
 
-.alert-source {
+.alert-source, .alert-time {
   color: var(--muted);
   font-size: 11px;
   margin-top: 10px;
@@ -322,6 +306,34 @@ a {
   border-radius: 10px;
   font-size: 11px;
   line-height: 1.6;
+}
+
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-top: 15px;
+}
+
+.filter {
+  background: #1c2738;
+  border: 1px solid var(--border);
+  padding: 9px 12px;
+  border-radius: 10px;
+  font-size: 11px;
+  color: var(--muted);
+}
+
+.filter.active {
+  background: #302414;
+  border-color: #78551d;
+  color: #f59e0b;
+}
+
+.danger-button {
+  color: #ef4444;
+  border-color: #693333;
+  background: #2a1b24;
 }
 
 .leaflet-popup-content-wrapper,
@@ -377,12 +389,11 @@ a {
 <div id="home" class="page active">
 
   <div class="demo">
-    <span class="demo-dot"></span>
+    <span class="dot orange"></span>
     ДЕМОНСТРАЦИОННЫЙ РЕЖИМ
   </div>
 
   <section>
-
     <div class="section-header">
       <h2>Карта регионов</h2>
 
@@ -436,7 +447,6 @@ a {
   </section>
 
   <section>
-
     <h2>Последние оповещения</h2>
 
     <div class="test-warning">
@@ -445,11 +455,8 @@ a {
     </div>
 
     <div id="home-alerts">
-      <div class="empty">
-        Загрузка тестовых данных...
-      </div>
+      <div class="empty">Загрузка...</div>
     </div>
-
   </section>
 
 </div>
@@ -467,10 +474,24 @@ a {
       Все сообщения вымышлены.
     </div>
 
+    <div class="filters" id="alert-filters">
+
+      <button class="filter active"
+      data-type="all">Все</button>
+
+      <button class="filter"
+      data-type="uav">БПЛА</button>
+
+      <button class="filter"
+      data-type="missile">Ракетная</button>
+
+      <button class="filter"
+      data-type="clear">Отбой</button>
+
+    </div>
+
     <div id="all-alerts">
-      <div class="empty">
-        Загрузка...
-      </div>
+      <div class="empty">Загрузка...</div>
     </div>
 
   </section>
@@ -490,10 +511,24 @@ a {
       Реальных предупреждений здесь нет.
     </div>
 
+    <div class="filters" id="history-filters">
+
+      <button class="filter active"
+      data-type="all">Все</button>
+
+      <button class="filter"
+      data-type="uav">БПЛА</button>
+
+      <button class="filter"
+      data-type="missile">Ракетная</button>
+
+      <button class="filter"
+      data-type="clear">Отбой</button>
+
+    </div>
+
     <div id="history-alerts">
-      <div class="empty">
-        История пока пуста.
-      </div>
+      <div class="empty">История пока пуста.</div>
     </div>
 
   </section>
@@ -511,16 +546,12 @@ a {
     <div class="source">
       <span>Сервер API</span>
       <span id="server-status"
-      class="source-status">
-        Проверка...
-      </span>
+      class="source-status">Проверка...</span>
     </div>
 
     <div class="source">
       <span>Режим работы</span>
-      <span class="source-status">
-        Тестовый
-      </span>
+      <span class="source-status">Тестовый</span>
     </div>
 
     <div class="source">
@@ -580,6 +611,34 @@ a {
 
   <section>
 
+    <h2>Хранение истории</h2>
+
+    <div class="source">
+      <span>Сохранено сообщений</span>
+      <span id="history-count"
+      class="source-status">0</span>
+    </div>
+
+    <div class="source">
+      <span>Хранилище</span>
+      <span id="storage-status"
+      class="source-status">Локальное</span>
+    </div>
+
+    <button class="refresh-button danger-button"
+    id="clear-history">
+      Очистить историю
+    </button>
+
+    <div class="notice">
+      Тестовая история хранится в браузере
+      на этом устройстве.
+    </div>
+
+  </section>
+
+  <section>
+
     <h2>Telegram-бот</h2>
 
     <div class="empty">
@@ -606,7 +665,7 @@ a {
 
   <div class="version">
     ТРЕВОГА РФ<br>
-    Версия 2.2 · 2026
+    Версия 2.3 · 2026
   </div>
 
 </div>
@@ -653,6 +712,8 @@ if (window.lucide) {
 
 let map;
 
+const $ = id => document.getElementById(id);
+
 // НАВИГАЦИЯ
 
 document.querySelectorAll('.nav-item')
@@ -672,9 +733,7 @@ document.querySelectorAll('.nav-item')
 
     const pageId = button.dataset.page;
 
-    document.getElementById(pageId)
-    .classList.add('active');
-
+    $(pageId).classList.add('active');
     button.classList.add('active');
 
     window.scrollTo(0, 0);
@@ -694,9 +753,6 @@ document.querySelectorAll('.nav-item')
 const initialCenter = [64, 95];
 const initialZoom = 2;
 
-const statusText =
-  document.getElementById('map-status');
-
 if (window.L) {
 
   map = L.map('map', {
@@ -715,8 +771,7 @@ if (window.L) {
     '<a href="https://www.naturalearthdata.com/">Natural Earth</a>'
   );
 
-  document.getElementById('reset-map')
-  .addEventListener('click', () => {
+  $('reset-map').addEventListener('click', () => {
     map.setView(initialCenter, initialZoom);
   });
 
@@ -734,12 +789,14 @@ if (window.L) {
 
   fetch(geoUrl)
   .then(response => {
+
     if (!response.ok) {
       throw new Error('Ошибка карты');
     }
-    return response.json();
-  })
 
+    return response.json();
+
+  })
   .then(data => {
 
     const regions = L.geoJSON(data, {
@@ -751,27 +808,21 @@ if (window.L) {
 
       onEachFeature: (feature, layer) => {
 
-        const name =
+        const popup = document.createElement('div');
+
+        const title = document.createElement('strong');
+
+        title.textContent =
           feature.properties.name_ru ||
           feature.properties.name ||
           'Регион';
 
-        const popup =
-          document.createElement('div');
-
-        const title =
-          document.createElement('strong');
-
-        title.textContent = name;
-
-        const info =
-          document.createElement('p');
+        const info = document.createElement('p');
 
         info.textContent =
           'Статус: нет актуальных данных';
 
-        popup.appendChild(title);
-        popup.appendChild(info);
+        popup.append(title, info);
 
         layer.bindPopup(popup);
 
@@ -791,24 +842,25 @@ if (window.L) {
 
     }).addTo(map);
 
-    statusText.textContent =
+    $('map-status').textContent =
       regions.getLayers().length
       ? 'Карта загружена. Нажмите на регион.'
       : 'Границы регионов не найдены.';
 
   })
-
   .catch(() => {
-    statusText.textContent =
+    $('map-status').textContent =
       'Ошибка загрузки карты.';
   });
 
 } else {
-  statusText.textContent =
+
+  $('map-status').textContent =
     'Библиотека карты недоступна.';
+
 }
 
-// ТЕСТОВЫЕ КАРТОЧКИ
+// ТЕСТОВЫЕ ДАННЫЕ
 
 const colors = {
   uav: '#f59e0b',
@@ -822,103 +874,309 @@ const labels = {
   clear: 'Отбой опасности'
 };
 
+function validAlert(alert) {
+
+  return alert &&
+    alert.test === true &&
+    typeof alert.id === 'string' &&
+    typeof alert.region === 'string' &&
+    /^Тестовый регион №[0-9]+$/.test(alert.region) &&
+    Object.prototype.hasOwnProperty.call(
+      colors, alert.type
+    );
+
+}
+
+let currentAlerts = [];
+let alertFilter = 'all';
+let historyFilter = 'all';
+let serverError = false;
+
+// ЛОКАЛЬНАЯ ИСТОРИЯ
+
+const STORAGE_KEY = 'trevoga_demo_history_v23';
+const SEEN_KEY = 'trevoga_demo_seen_v23';
+
+const history = new Map();
+const seen = new Map();
+
+try {
+
+  const saved = JSON.parse(
+    localStorage.getItem(STORAGE_KEY) || '[]'
+  );
+
+  const savedSeen = JSON.parse(
+    localStorage.getItem(SEEN_KEY) || '[]'
+  );
+
+  if (Array.isArray(saved)) {
+
+    saved.filter(validAlert).forEach(alert => {
+
+      if (Number.isFinite(alert.receivedAt)) {
+        history.set(alert.id, alert);
+      }
+
+    });
+
+  }
+
+  if (Array.isArray(savedSeen)) {
+
+    savedSeen.forEach(entry => {
+
+      if (
+        Array.isArray(entry) &&
+        typeof entry[0] === 'string' &&
+        Number.isFinite(entry[1])
+      ) {
+        seen.set(entry[0], entry[1]);
+      }
+
+    });
+
+  }
+
+  history.forEach(alert => {
+    if (!seen.has(alert.id)) {
+      seen.set(alert.id, alert.receivedAt);
+    }
+  });
+
+} catch (error) {
+
+  $('storage-status').textContent =
+    'Хранилище недоступно';
+
+}
+
+function persistHistory() {
+
+  try {
+
+    localStorage.setItem(
+      STORAGE_KEY,
+      JSON.stringify(Array.from(history.values()))
+    );
+
+    localStorage.setItem(
+      SEEN_KEY,
+      JSON.stringify(Array.from(seen.entries()))
+    );
+
+    $('storage-status').textContent = 'Локальное';
+
+  } catch (error) {
+
+    $('storage-status').textContent =
+      'Только до перезагрузки';
+
+  }
+
+}
+
+function saveHistory(alerts) {
+
+  const now = Date.now();
+
+  const unique = new Map();
+
+  alerts.forEach(alert => {
+
+    if (!seen.has(alert.id)) {
+
+      seen.set(alert.id, now);
+
+      history.set(alert.id, {
+        ...alert,
+        receivedAt: now
+      });
+
+    }
+
+    unique.set(alert.id, {
+      ...alert,
+      receivedAt: seen.get(alert.id)
+    });
+
+  });
+
+  currentAlerts = Array.from(unique.values());
+
+  persistHistory();
+
+}
+
+// СОЗДАНИЕ КАРТОЧЕК
+
 function createAlertCard(alert) {
 
-  const card =
-    document.createElement('article');
+  const card = document.createElement('article');
 
   card.className = 'alert-card';
 
   card.style.setProperty(
     '--alert-color',
-    colors[alert.type] || '#64748b'
+    colors[alert.type]
   );
 
-  const top =
-    document.createElement('div');
-
+  const top = document.createElement('div');
   top.className = 'alert-top';
 
-  const title =
-    document.createElement('span');
-
+  const title = document.createElement('span');
   title.className = 'alert-title';
+  title.textContent = labels[alert.type];
 
-  title.textContent =
-    labels[alert.type] || 'Тестовое сообщение';
-
-  const badge =
-    document.createElement('span');
-
+  const badge = document.createElement('span');
   badge.className = 'test-label';
   badge.textContent = 'ТЕСТ';
 
   top.append(title, badge);
 
-  const region =
-    document.createElement('div');
-
+  const region = document.createElement('div');
   region.className = 'alert-region';
   region.textContent = alert.region;
 
-  const source =
-    document.createElement('div');
+  const time = document.createElement('div');
+  time.className = 'alert-time';
 
+  time.textContent =
+    'Получено: ' +
+    new Date(alert.receivedAt)
+    .toLocaleString('ru-RU');
+
+  const source = document.createElement('div');
   source.className = 'alert-source';
 
   source.textContent =
     'Источник: демонстрационные данные';
 
-  card.append(top, region, source);
+  card.append(top, region, time, source);
 
   return card;
+
 }
 
-function renderAlerts(containerId, alerts) {
+function renderAlerts(containerId, alerts, message) {
 
-  const container =
-    document.getElementById(containerId);
+  const container = $(containerId);
 
   container.replaceChildren();
 
   if (!alerts.length) {
 
-    const empty =
-      document.createElement('div');
+    const empty = document.createElement('div');
 
     empty.className = 'empty';
 
     empty.textContent =
-      'Нет доступных тестовых сообщений.';
+      message || 'Нет тестовых сообщений.';
 
     container.appendChild(empty);
+
     return;
+
   }
 
   alerts.forEach(alert => {
-    container.appendChild(
-      createAlertCard(alert)
-    );
+    container.appendChild(createAlertCard(alert));
   });
 
 }
 
-// ТЕСТОВАЯ ИСТОРИЯ
+function filterAlerts(alerts, filter) {
 
-const testHistory = new Map();
+  return filter === 'all'
+    ? alerts
+    : alerts.filter(alert => alert.type === filter);
 
-function saveHistory(alerts) {
+}
 
-  alerts.forEach(alert => {
-    testHistory.set(alert.id, alert);
-  });
+function renderAll() {
+
+  const message = serverError
+    ? 'Сервер недоступен. Данные не получены.'
+    : 'Нет подходящих тестовых сообщений.';
+
+  renderAlerts(
+    'home-alerts',
+    currentAlerts.slice(0, 5),
+    message
+  );
+
+  renderAlerts(
+    'all-alerts',
+    filterAlerts(currentAlerts, alertFilter),
+    message
+  );
+
+  const saved = Array.from(history.values())
+    .sort((a, b) => b.receivedAt - a.receivedAt);
 
   renderAlerts(
     'history-alerts',
-    Array.from(testHistory.values()).reverse()
+    filterAlerts(saved, historyFilter),
+    'Нет сохранённых тестовых сообщений.'
   );
 
+  $('history-count').textContent = history.size;
+
 }
+
+// ФИЛЬТРЫ
+
+function setupFilters(containerId, callback) {
+
+  const buttons = $(containerId)
+    .querySelectorAll('.filter');
+
+  buttons.forEach(button => {
+
+    button.addEventListener('click', () => {
+
+      buttons.forEach(item => {
+        item.classList.remove('active');
+      });
+
+      button.classList.add('active');
+
+      callback(button.dataset.type);
+
+      renderAll();
+
+    });
+
+  });
+
+}
+
+setupFilters('alert-filters', type => {
+  alertFilter = type;
+});
+
+setupFilters('history-filters', type => {
+  historyFilter = type;
+});
+
+// ОЧИСТКА ИСТОРИИ
+
+$('clear-history').addEventListener('click', () => {
+
+  if (!confirm('Очистить тестовую историю?')) {
+    return;
+  }
+
+  history.clear();
+
+  // Сохраняем идентификаторы уже полученных
+  // сообщений, чтобы они не вернулись в историю
+  // при следующей проверке.
+
+  persistHistory();
+  renderAll();
+
+});
 
 // СОЕДИНЕНИЕ С API
 
@@ -933,19 +1191,11 @@ async function checkServer() {
 
   checking = true;
 
-  const serverStatus =
-    document.getElementById('server-status');
+  $('refresh-api').disabled = true;
 
-  const lastCheck =
-    document.getElementById('last-check');
+  $('server-status').textContent = 'Проверка...';
 
-  const refreshButton =
-    document.getElementById('refresh-api');
-
-  refreshButton.disabled = true;
-
-  serverStatus.textContent = 'Проверка...';
-  serverStatus.className = 'source-status';
+  $('server-status').className = 'source-status';
 
   const controller = new AbortController();
 
@@ -970,71 +1220,63 @@ async function checkServer() {
       throw new Error('Сервер недоступен');
     }
 
-    serverStatus.textContent = '● Онлайн';
+    $('server-status').textContent = '● Онлайн';
 
-    serverStatus.className =
+    $('server-status').className =
       'source-status online';
 
-    document.getElementById('api-version')
-    .textContent = data.version || '—';
+    $('api-version').textContent =
+      data.version || '—';
 
-    // Принимаем исключительно тестовые данные.
+    // Принимаются только вымышленные
+    // демонстрационные сообщения.
 
     const demoAlerts =
       data.mode === 'demo' &&
       data.liveData === false &&
       Array.isArray(data.demoAlerts)
-
-      ? data.demoAlerts.filter(alert =>
-          alert &&
-          alert.test === true &&
-          typeof alert.id === 'string' &&
-          typeof alert.region === 'string' &&
-          /^Тестовый регион №[0-9]+$/.test(
-            alert.region
-          ) &&
-          Object.hasOwn(colors, alert.type)
-        )
-
+      ? data.demoAlerts.filter(validAlert)
       : [];
 
-    renderAlerts('home-alerts', demoAlerts);
-
-    renderAlerts('all-alerts', demoAlerts);
+    serverError = false;
 
     saveHistory(demoAlerts);
 
   } catch (error) {
 
-    serverStatus.textContent =
+    serverError = true;
+    currentAlerts = [];
+
+    $('server-status').textContent =
       '● Недоступен';
 
-    serverStatus.className =
+    $('server-status').className =
       'source-status offline';
 
-    renderAlerts('home-alerts', []);
-    renderAlerts('all-alerts', []);
-
-    document.getElementById('api-version')
-    .textContent = '—';
+    $('api-version').textContent = '—';
 
   } finally {
 
     clearTimeout(timeout);
 
-    lastCheck.textContent =
+    $('last-check').textContent =
       new Date().toLocaleTimeString('ru-RU');
 
     checking = false;
-    refreshButton.disabled = false;
+
+    $('refresh-api').disabled = false;
+
+    renderAll();
 
   }
 
 }
 
-document.getElementById('refresh-api')
-.addEventListener('click', checkServer);
+$('refresh-api').addEventListener(
+  'click', checkServer
+);
 
+renderAll();
 checkServer();
 
 setInterval(checkServer, 60000);
