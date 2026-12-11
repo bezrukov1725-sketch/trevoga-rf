@@ -47,7 +47,7 @@ h2 {
 
 .demo {
   display: inline-block;
-  padding: 7px 10px;
+  padding: 8px 10px;
   border-radius: 6px;
   background: #302414;
   color: #f59e0b;
@@ -75,6 +75,10 @@ section {
   border-radius: 10px;
   background: #080d17;
   border: 1px solid #263244;
+}
+
+.leaflet-attribution-flag {
+  display: none !important;
 }
 
 .legend {
@@ -173,6 +177,7 @@ button {
 .leaflet-container .leaflet-control-attribution {
   background: #111827;
   color: #94a3b8;
+  font-size: 10px;
 }
 
 .leaflet-control-attribution a {
@@ -194,7 +199,7 @@ footer {
 <header>
   <h1>🛡 ТРЕВОГА РФ</h1>
   <p class="subtitle">
-    Система гражданских оповещений
+    Сервис гражданских оповещений
   </p>
   <span class="demo">
     ● ДЕМОНСТРАЦИОННЫЙ РЕЖИМ
@@ -213,7 +218,7 @@ footer {
   <div id="map"></div>
 
   <p id="map-status">
-    Загрузка границ регионов...
+    Загрузка карты...
   </p>
 
   <div class="legend">
@@ -246,7 +251,7 @@ footer {
   </div>
 
   <div class="notice">
-    Реальные предупреждения пока не подключены.
+    Реальные предупреждения не подключены.
     Отсутствие данных не означает безопасность.
   </div>
 
@@ -298,7 +303,7 @@ footer {
   <h2>✈ Telegram-бот</h2>
 
   <div class="notice">
-    Функция находится в разработке.
+    Находится в разработке.
   </div>
 
 </section>
@@ -317,20 +322,28 @@ src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js">
 
 <script>
 
+const initialCenter = [64, 95];
+const initialZoom = 2;
+
 const map = L.map('map', {
   zoomControl: true,
-  minZoom: 2,
+  minZoom: 1,
   maxZoom: 8,
+  zoomSnap: 0.5,
   worldCopyJump: false
-}).setView([63, 95], 3);
+}).setView(initialCenter, initialZoom);
+
+map.attributionControl.setPrefix(
+  '<a href="https://leafletjs.com/">Leaflet</a>'
+);
 
 map.attributionControl.addAttribution(
-  'Natural Earth'
+  '<a href="https://www.naturalearthdata.com/">Natural Earth</a>'
 );
 
 document.getElementById('reset-map')
   .addEventListener('click', () => {
-    map.setView([63, 95], 3);
+    map.setView(initialCenter, initialZoom);
   });
 
 const statusText =
@@ -338,9 +351,9 @@ const statusText =
 
 const normalStyle = {
   color: '#64748b',
-  weight: 1,
+  weight: 1.2,
   fillColor: '#243247',
-  fillOpacity: 0.9
+  fillOpacity: 0.95
 };
 
 const geoUrl =
@@ -393,7 +406,7 @@ fetch(geoUrl)
 
         layer.on('mouseover', () => {
           layer.setStyle({
-            color: '#94a3b8',
+            color: '#cbd5e1',
             fillColor: '#3b4d65',
             weight: 2
           });
