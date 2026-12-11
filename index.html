@@ -3,78 +3,136 @@
 <html lang="ru">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#080d17">
 <title>Тревога РФ</title>
 
 <link rel="stylesheet"
 href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 
+<script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"></script>
+
 <style>
 * {
   box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+:root {
+  --bg: #080d17;
+  --panel: #111827;
+  --border: #263244;
+  --accent: #f59e0b;
+  --muted: #94a3b8;
+  --text: #e2e8f0;
 }
 
 body {
   margin: 0;
-  background: #080d17;
-  color: #e2e8f0;
-  font-family: -apple-system, Arial, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  font-family: -apple-system, BlinkMacSystemFont,
+  Arial, sans-serif;
 }
 
 header {
   padding: 22px 18px;
-  background: #111827;
-  border-bottom: 1px solid #263244;
+  background: #101725;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.logo {
+  width: 48px;
+  height: 48px;
+  background: #302414;
+  color: var(--accent);
+  border-radius: 15px;
+  display: grid;
+  place-items: center;
 }
 
 h1 {
   margin: 0;
-  font-size: 26px;
+  font-size: 23px;
   letter-spacing: 1px;
-  color: #f59e0b;
-}
-
-h2 {
-  font-size: 17px;
-  margin-top: 0;
 }
 
 .subtitle {
-  color: #94a3b8;
-  font-size: 13px;
-}
-
-.demo {
-  display: inline-block;
-  padding: 8px 10px;
-  border-radius: 6px;
-  background: #302414;
-  color: #f59e0b;
   font-size: 11px;
-  font-weight: bold;
+  color: var(--muted);
+  margin-top: 5px;
 }
 
 main {
-  padding: 12px;
-  max-width: 1400px;
+  padding: 14px;
+  padding-bottom: 110px;
+  max-width: 1200px;
   margin: auto;
 }
 
+.demo {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 10px;
+  letter-spacing: 1px;
+  color: var(--accent);
+  padding: 10px 0 16px;
+}
+
+.demo-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
 section {
-  background: #111827;
-  border: 1px solid #263244;
-  border-radius: 14px;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 20px;
   padding: 15px;
-  margin-bottom: 12px;
+  margin-bottom: 14px;
+}
+
+h2 {
+  margin: 0;
+  font-size: 17px;
+  font-weight: 600;
+}
+
+.section-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 15px;
+}
+
+button {
+  font: inherit;
+  color: var(--text);
+  cursor: pointer;
+}
+
+.icon-button {
+  background: #1c2738;
+  border: 1px solid var(--border);
+  border-radius: 11px;
+  width: 38px;
+  height: 38px;
+  display: grid;
+  place-items: center;
 }
 
 #map {
   height: 55vh;
   min-height: 340px;
-  border-radius: 10px;
+  border-radius: 13px;
   background: #080d17;
-  border: 1px solid #263244;
+  border: 1px solid var(--border);
 }
 
 .leaflet-attribution-flag {
@@ -84,9 +142,9 @@ section {
 .legend {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 14px;
+  gap: 15px 8px;
   margin-top: 18px;
-  font-size: 12px;
+  font-size: 11px;
 }
 
 .legend-item {
@@ -96,8 +154,8 @@ section {
 }
 
 .dot {
-  width: 10px;
-  height: 10px;
+  width: 9px;
+  height: 9px;
   border-radius: 50%;
   flex-shrink: 0;
 }
@@ -108,88 +166,145 @@ section {
 .green { background: #22c55e; }
 .gray { background: #64748b; }
 
+#map-status {
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.6;
+  margin: 12px 0;
+}
+
+.notice {
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.7;
+  margin-top: 16px;
+}
+
+.empty {
+  padding: 30px 12px;
+  text-align: center;
+  color: var(--muted);
+}
+
+.empty svg {
+  width: 34px;
+  height: 34px;
+  color: #64748b;
+  margin-bottom: 12px;
+}
+
+.empty-title {
+  color: var(--text);
+  font-size: 14px;
+  margin-bottom: 8px;
+}
+
+.empty-description {
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.page {
+  display: none;
+}
+
+.page.active {
+  display: block;
+  animation: appear .2s ease;
+}
+
+@keyframes appear {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+nav {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  z-index: 2000;
+  background: rgba(17,24,39,.97);
+  backdrop-filter: blur(20px);
+  border-top: 1px solid var(--border);
+  display: flex;
+  padding: 12px 4px;
+  padding-bottom: calc(12px + env(safe-area-inset-bottom));
+}
+
+.nav-item {
+  flex: 1;
+  background: transparent;
+  border: none;
+  color: #64748b;
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 10px;
+}
+
+.nav-item svg {
+  width: 22px;
+  height: 22px;
+}
+
+.nav-item.active {
+  color: var(--accent);
+}
+
 .source {
   display: flex;
-  justify-content: space-between;
   align-items: center;
-  padding: 15px 0;
-  border-bottom: 1px solid #263244;
-  font-size: 14px;
+  justify-content: space-between;
+  padding: 17px 0;
+  border-bottom: 1px solid var(--border);
+  font-size: 13px;
 }
 
 .source:last-child {
   border-bottom: none;
 }
 
-.status {
-  color: #94a3b8;
-  font-size: 12px;
+.source-status {
+  font-size: 11px;
+  color: var(--muted);
 }
 
-.notice {
-  padding: 12px;
-  background: #1c2535;
-  border-radius: 8px;
-  font-size: 12px;
-  color: #94a3b8;
-  line-height: 1.6;
-  margin-top: 16px;
-}
-
-button {
-  background: #243247;
-  color: #e2e8f0;
-  border: 1px solid #334155;
-  border-radius: 8px;
-  padding: 10px 15px;
-  cursor: pointer;
-}
-
-.map-header {
+.source-name {
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  margin-bottom: 12px;
-}
-
-.map-header h2 {
-  margin: 0;
-}
-
-#map-status {
-  font-size: 12px;
-  color: #94a3b8;
-  margin: 12px 0 0;
+  gap: 9px;
 }
 
 .leaflet-popup-content-wrapper,
 .leaflet-popup-tip {
   background: #172033;
-  color: #e2e8f0;
+  color: var(--text);
 }
 
 .leaflet-bar a {
   background: #172033;
-  color: #e2e8f0;
+  color: var(--text);
   border-color: #334155;
 }
 
 .leaflet-container .leaflet-control-attribution {
   background: #111827;
-  color: #94a3b8;
+  color: var(--muted);
   font-size: 10px;
 }
 
 .leaflet-control-attribution a {
-  color: #94a3b8;
+  color: var(--muted);
 }
 
-footer {
-  padding: 22px;
+.version {
   text-align: center;
+  font-size: 11px;
   color: #64748b;
-  font-size: 12px;
   line-height: 1.8;
+  margin-top: 24px;
 }
 </style>
 </head>
@@ -197,124 +312,252 @@ footer {
 <body>
 
 <header>
-  <h1>🛡 ТРЕВОГА РФ</h1>
-  <p class="subtitle">
-    Сервис гражданских оповещений
-  </p>
-  <span class="demo">
-    ● ДЕМОНСТРАЦИОННЫЙ РЕЖИМ
-  </span>
+  <div class="logo">
+    <i data-lucide="shield-alert"></i>
+  </div>
+  <div>
+    <h1>ТРЕВОГА РФ</h1>
+    <div class="subtitle">
+      Гражданские оповещения
+    </div>
+  </div>
 </header>
 
 <main>
 
-<section>
+<!-- ГЛАВНАЯ -->
 
-  <div class="map-header">
-    <h2>Карта регионов</h2>
-    <button id="reset-map">Сброс</button>
+<div id="home" class="page active">
+
+  <div class="demo">
+    <span class="demo-dot"></span>
+    ДЕМОНСТРАЦИОННЫЙ РЕЖИМ
   </div>
 
-  <div id="map"></div>
+  <section>
 
-  <p id="map-status">
-    Загрузка карты...
-  </p>
+    <div class="section-header">
+      <h2>Карта регионов</h2>
 
-  <div class="legend">
-
-    <div class="legend-item">
-      <span class="dot orange"></span>
-      Опасность БПЛА
+      <button class="icon-button"
+      id="reset-map"
+      aria-label="Сброс масштаба">
+        <i data-lucide="scan"></i>
+      </button>
     </div>
 
-    <div class="legend-item">
-      <span class="dot red"></span>
-      Ракетная опасность
+    <div id="map"></div>
+
+    <p id="map-status">
+      Загрузка карты...
+    </p>
+
+    <div class="legend">
+
+      <div class="legend-item">
+        <span class="dot orange"></span>
+        Опасность БПЛА
+      </div>
+
+      <div class="legend-item">
+        <span class="dot red"></span>
+        Ракетная опасность
+      </div>
+
+      <div class="legend-item">
+        <span class="dot purple"></span>
+        Обе опасности
+      </div>
+
+      <div class="legend-item">
+        <span class="dot green"></span>
+        Официальный отбой
+      </div>
+
+      <div class="legend-item">
+        <span class="dot gray"></span>
+        Нет данных
+      </div>
+
     </div>
 
-    <div class="legend-item">
-      <span class="dot purple"></span>
-      Обе опасности
+    <div class="notice">
+      Отсутствие данных не означает безопасность.
+      Реальные предупреждения не подключены.
     </div>
 
-    <div class="legend-item">
-      <span class="dot green"></span>
-      Официальный отбой
+  </section>
+
+  <section>
+
+    <h2>Последние оповещения</h2>
+
+    <div class="empty">
+      <i data-lucide="bell-off"></i>
+      <div class="empty-title">
+        Нет подключённых данных
+      </div>
+      <div class="empty-description">
+        Здесь будут отображаться гражданские
+        предупреждения.
+      </div>
     </div>
 
-    <div class="legend-item">
-      <span class="dot gray"></span>
-      Нет данных
+  </section>
+
+</div>
+
+<!-- ТРЕВОГИ -->
+
+<div id="alerts" class="page">
+
+  <section>
+    <h2>Оповещения</h2>
+
+    <div class="empty">
+      <i data-lucide="radio"></i>
+      <div class="empty-title">
+        Данные недоступны
+      </div>
+      <div class="empty-description">
+        Получение реальных предупреждений
+        пока не настроено.
+      </div>
     </div>
 
+  </section>
+
+</div>
+
+<!-- ИСТОРИЯ -->
+
+<div id="history" class="page">
+
+  <section>
+    <h2>История оповещений</h2>
+
+    <div class="empty">
+      <i data-lucide="history"></i>
+      <div class="empty-title">
+        История пока пуста
+      </div>
+      <div class="empty-description">
+        Сохранённых предупреждений нет.
+      </div>
+    </div>
+
+  </section>
+
+</div>
+
+<!-- НАСТРОЙКИ -->
+
+<div id="settings" class="page">
+
+  <section>
+
+    <h2>Источники данных</h2>
+
+    <div class="source">
+      <div class="source-name">
+        <span class="dot gray"></span>
+        МЧС России
+      </div>
+      <span class="source-status">
+        Не подключён
+      </span>
+    </div>
+
+    <div class="source">
+      <div class="source-name">
+        <span class="dot gray"></span>
+        ВРВ
+      </div>
+      <span class="source-status">
+        Не подключён
+      </span>
+    </div>
+
+    <div class="source">
+      <div class="source-name">
+        <span class="dot gray"></span>
+        Локатор России
+      </div>
+      <span class="source-status">
+        Не подключён
+      </span>
+    </div>
+
+  </section>
+
+  <section>
+
+    <h2>Telegram-бот</h2>
+
+    <div class="empty">
+      <i data-lucide="send"></i>
+      <div class="empty-title">
+        В разработке
+      </div>
+      <div class="empty-description">
+        Уведомления пока недоступны.
+      </div>
+    </div>
+
+  </section>
+
+  <section>
+
+    <h2>О приложении</h2>
+
+    <div class="notice">
+      Тревога РФ — независимый
+      демонстрационный проект гражданских
+      оповещений. Не является официальным
+      сервисом МЧС России и не заменяет
+      официальные системы оповещения.
+    </div>
+
+  </section>
+
+  <div class="version">
+    ТРЕВОГА РФ<br>
+    Версия 2.0 · 2026
   </div>
 
-  <div class="notice">
-    Реальные предупреждения не подключены.
-    Отсутствие данных не означает безопасность.
-  </div>
-
-</section>
-
-<section>
-
-  <h2>📡 Источники информации</h2>
-
-  <div class="source">
-    <span>МЧС России</span>
-    <span class="status">● Не подключён</span>
-  </div>
-
-  <div class="source">
-    <span>ВРВ</span>
-    <span class="status">● Не подключён</span>
-  </div>
-
-  <div class="source">
-    <span>Локатор России</span>
-    <span class="status">● Не подключён</span>
-  </div>
-
-</section>
-
-<section>
-
-  <h2>🔔 Лента оповещений</h2>
-
-  <div class="notice">
-    Получение предупреждений не настроено.
-  </div>
-
-</section>
-
-<section>
-
-  <h2>📋 История оповещений</h2>
-
-  <div class="notice">
-    История пока отсутствует.
-  </div>
-
-</section>
-
-<section>
-
-  <h2>✈ Telegram-бот</h2>
-
-  <div class="notice">
-    Находится в разработке.
-  </div>
-
-</section>
+</div>
 
 </main>
 
-<footer>
-  ТРЕВОГА РФ © 2026<br>
-  Независимый демонстрационный проект.<br>
-  Не является официальным сервисом МЧС.
-</footer>
+<!-- НИЖНЕЕ МЕНЮ -->
+
+<nav>
+
+  <button class="nav-item active"
+  data-page="home">
+    <i data-lucide="map"></i>
+    Карта
+  </button>
+
+  <button class="nav-item"
+  data-page="alerts">
+    <i data-lucide="bell"></i>
+    Тревоги
+  </button>
+
+  <button class="nav-item"
+  data-page="history">
+    <i data-lucide="history"></i>
+    История
+  </button>
+
+  <button class="nav-item"
+  data-page="settings">
+    <i data-lucide="settings"></i>
+    Настройки
+  </button>
+
+</nav>
 
 <script
 src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js">
@@ -322,10 +565,55 @@ src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js">
 
 <script>
 
+if (window.lucide) {
+  lucide.createIcons();
+}
+
+let map;
+
+document.querySelectorAll('.nav-item')
+.forEach(button => {
+
+  button.addEventListener('click', () => {
+
+    document.querySelectorAll('.page')
+    .forEach(page => {
+      page.classList.remove('active');
+    });
+
+    document.querySelectorAll('.nav-item')
+    .forEach(item => {
+      item.classList.remove('active');
+    });
+
+    const pageId = button.dataset.page;
+
+    document.getElementById(pageId)
+    .classList.add('active');
+
+    button.classList.add('active');
+
+    window.scrollTo(0, 0);
+
+    if (pageId === 'home' && map) {
+      requestAnimationFrame(() => {
+        map.invalidateSize();
+      });
+    }
+
+  });
+
+});
+
 const initialCenter = [64, 95];
 const initialZoom = 2;
 
-const map = L.map('map', {
+const statusText =
+  document.getElementById('map-status');
+
+if (window.L) {
+
+map = L.map('map', {
   zoomControl: true,
   minZoom: 1,
   maxZoom: 8,
@@ -342,12 +630,9 @@ map.attributionControl.addAttribution(
 );
 
 document.getElementById('reset-map')
-  .addEventListener('click', () => {
-    map.setView(initialCenter, initialZoom);
-  });
-
-const statusText =
-  document.getElementById('map-status');
+.addEventListener('click', () => {
+  map.setView(initialCenter, initialZoom);
+});
 
 const normalStyle = {
   color: '#64748b',
@@ -362,76 +647,83 @@ const geoUrl =
   'geojson/ne_50m_admin_1_states_provinces.geojson';
 
 fetch(geoUrl)
-  .then(response => {
-    if (!response.ok) {
-      throw new Error('Ошибка загрузки');
+.then(response => {
+
+  if (!response.ok) {
+    throw new Error('Ошибка загрузки');
+  }
+
+  return response.json();
+
+})
+
+.then(data => {
+
+  const regions = L.geoJSON(data, {
+
+    filter: feature =>
+      feature.properties.adm0_a3 === 'RUS',
+
+    style: normalStyle,
+
+    onEachFeature: (feature, layer) => {
+
+      const name =
+        feature.properties.name_ru ||
+        feature.properties.name ||
+        'Регион';
+
+      const popup =
+        document.createElement('div');
+
+      const title =
+        document.createElement('strong');
+
+      title.textContent = name;
+
+      const info =
+        document.createElement('p');
+
+      info.textContent =
+        'Статус: нет актуальных данных';
+
+      popup.appendChild(title);
+      popup.appendChild(info);
+
+      layer.bindPopup(popup);
+
+      layer.on('mouseover', () => {
+        layer.setStyle({
+          color: '#cbd5e1',
+          fillColor: '#3b4d65',
+          weight: 2
+        });
+      });
+
+      layer.on('mouseout', () => {
+        layer.setStyle(normalStyle);
+      });
+
     }
-    return response.json();
-  })
 
-  .then(data => {
+  }).addTo(map);
 
-    const regions = L.geoJSON(data, {
+  statusText.textContent =
+    regions.getLayers().length
+    ? 'Карта загружена. Нажмите на регион.'
+    : 'Границы регионов не найдены.';
 
-      filter: feature =>
-        feature.properties.adm0_a3 === 'RUS',
+})
 
-      style: normalStyle,
+.catch(() => {
+  statusText.textContent =
+    'Ошибка загрузки карты. Обновите страницу.';
+});
 
-      onEachFeature: (feature, layer) => {
-
-        const name =
-          feature.properties.name_ru ||
-          feature.properties.name ||
-          'Регион';
-
-        const popup =
-          document.createElement('div');
-
-        const title =
-          document.createElement('strong');
-
-        title.textContent = name;
-
-        const info =
-          document.createElement('p');
-
-        info.textContent =
-          'Статус: нет актуальных данных';
-
-        popup.appendChild(title);
-        popup.appendChild(info);
-
-        layer.bindPopup(popup);
-
-        layer.on('mouseover', () => {
-          layer.setStyle({
-            color: '#cbd5e1',
-            fillColor: '#3b4d65',
-            weight: 2
-          });
-        });
-
-        layer.on('mouseout', () => {
-          layer.setStyle(normalStyle);
-        });
-
-      }
-
-    }).addTo(map);
-
-    const count = regions.getLayers().length;
-
-    statusText.textContent = count
-      ? 'Карта загружена. Нажмите на регион.'
-      : 'Границы регионов не найдены.';
-
-  })
-
-  .catch(() => {
-    statusText.textContent =
-      'Ошибка загрузки карты. Обновите страницу.';
-  });
+} else {
+  statusText.textContent =
+    'Не удалось загрузить библиотеку карты.';
+}
 
 </script>
 
