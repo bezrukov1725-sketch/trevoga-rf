@@ -5,6 +5,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#080d17">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Тревога РФ">
 <title>Тревога РФ</title>
 
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
@@ -33,8 +35,12 @@ body {
 }
 
 header {
-  padding: 22px 18px;
-  background: #101725;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  padding: 18px 16px;
+  background: rgba(17,24,39,.97);
+  backdrop-filter: blur(20px);
   border-bottom: 1px solid var(--border);
   display: flex;
   align-items: center;
@@ -42,31 +48,38 @@ header {
 }
 
 .logo {
-  width: 48px;
-  height: 48px;
+  width: 46px;
+  height: 46px;
+  flex-shrink: 0;
+  border-radius: 15px;
   background: #302414;
   color: var(--accent);
-  border-radius: 15px;
   display: grid;
   place-items: center;
 }
 
 h1 {
   margin: 0;
-  font-size: 23px;
+  font-size: 21px;
   letter-spacing: 1px;
 }
 
 h2 {
   margin: 0;
   font-size: 17px;
-  font-weight: 600;
 }
 
 .subtitle {
-  font-size: 11px;
   color: var(--muted);
+  font-size: 11px;
   margin-top: 5px;
+}
+
+#connection {
+  margin-left: auto;
+  font-size: 10px;
+  color: var(--muted);
+  white-space: nowrap;
 }
 
 main {
@@ -74,16 +87,6 @@ main {
   padding-bottom: 130px;
   max-width: 1200px;
   margin: auto;
-}
-
-.demo {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  font-size: 10px;
-  letter-spacing: 1px;
-  color: var(--accent);
-  padding: 10px 0 16px;
 }
 
 section {
@@ -108,31 +111,90 @@ button {
 }
 
 .icon-button {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
   background: #1c2738;
   border: 1px solid var(--border);
   border-radius: 11px;
-  width: 38px;
-  height: 38px;
-  display: grid;
-  place-items: center;
+}
+
+.demo {
+  color: var(--accent);
+  font-size: 10px;
+  letter-spacing: 1px;
+  padding: 8px 0 16px;
 }
 
 #map {
   height: 55vh;
   min-height: 340px;
-  border-radius: 13px;
-  background: #080d17;
   border: 1px solid var(--border);
+  border-radius: 14px;
+  background: var(--bg);
 }
 
-.leaflet-attribution-flag {
-  display: none !important;
+.search {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 0 12px;
+  margin-bottom: 12px;
+  color: var(--muted);
+}
+
+.search input {
+  width: 100%;
+  padding: 13px 0;
+  background: transparent;
+  color: var(--text);
+  border: 0;
+  outline: 0;
+  font-size: 16px;
+}
+
+.search svg {
+  width: 18px;
+  flex-shrink: 0;
+}
+
+#results {
+  max-height: 230px;
+  overflow-y: auto;
+}
+
+.region-row {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.region-row button {
+  background: #1c2738;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 12px;
+  font-size: 13px;
+}
+
+.region-row button:first-child {
+  flex: 1;
+  text-align: left;
+}
+
+.star {
+  color: var(--accent);
+  min-width: 44px;
 }
 
 .legend {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 15px 8px;
+  gap: 14px 8px;
   margin-top: 18px;
   font-size: 11px;
 }
@@ -156,18 +218,11 @@ button {
 .green { background: #22c55e; }
 .gray { background: #64748b; }
 
-#map-status, .notice {
+.notice {
   color: var(--muted);
-  font-size: 11px;
+  font-size: 12px;
   line-height: 1.7;
   margin-top: 14px;
-}
-
-.empty {
-  padding: 30px 12px;
-  text-align: center;
-  color: var(--muted);
-  font-size: 13px;
 }
 
 .page {
@@ -201,18 +256,18 @@ nav {
 .nav-item {
   flex: 1;
   background: transparent;
-  border: none;
-  color: #94a3b8;
+  border: 0;
+  color: var(--muted);
   display: flex;
   align-items: center;
   flex-direction: column;
-  gap: 6px;
-  font-size: 10px;
+  gap: 7px;
+  font-size: 11px;
 }
 
 .nav-item svg {
-  width: 22px;
-  height: 22px;
+  width: 23px;
+  height: 23px;
 }
 
 .nav-item.active {
@@ -223,19 +278,19 @@ nav {
   display: flex;
   align-items: center;
   justify-content: space-between;
+  gap: 10px;
   padding: 17px 0;
   border-bottom: 1px solid var(--border);
   font-size: 13px;
-  gap: 10px;
 }
 
 .source:last-child {
-  border-bottom: none;
+  border-bottom: 0;
 }
 
 .source-status {
-  font-size: 11px;
   color: var(--muted);
+  font-size: 11px;
 }
 
 a {
@@ -243,32 +298,29 @@ a {
   text-decoration: none;
 }
 
-.online { color: #22c55e; }
-.offline { color: #ef4444; }
-
 .refresh-button {
   width: 100%;
   margin-top: 14px;
-  padding: 12px;
+  padding: 13px;
   background: #1c2738;
   border: 1px solid var(--border);
   border-radius: 12px;
-  font-size: 12px;
+  font-size: 13px;
 }
 
 .alert-card {
   background: #1b2535;
   border: 1px solid #2c394d;
   border-left: 3px solid var(--alert-color);
-  border-radius: 13px;
+  border-radius: 14px;
   padding: 15px;
   margin-top: 12px;
 }
 
 .alert-top {
   display: flex;
-  align-items: center;
   justify-content: space-between;
+  align-items: center;
   gap: 10px;
 }
 
@@ -281,7 +333,7 @@ a {
 .test-label {
   background: #334155;
   color: #cbd5e1;
-  font-size: 9px;
+  font-size: 10px;
   padding: 5px 8px;
   border-radius: 6px;
 }
@@ -304,7 +356,7 @@ a {
   background: #302414;
   color: #fbbf24;
   border-radius: 10px;
-  font-size: 11px;
+  font-size: 12px;
   line-height: 1.6;
 }
 
@@ -318,22 +370,29 @@ a {
 .filter {
   background: #1c2738;
   border: 1px solid var(--border);
-  padding: 9px 12px;
+  padding: 10px 12px;
   border-radius: 10px;
-  font-size: 11px;
+  font-size: 12px;
   color: var(--muted);
 }
 
 .filter.active {
   background: #302414;
   border-color: #78551d;
-  color: #f59e0b;
+  color: var(--accent);
 }
 
-.danger-button {
-  color: #ef4444;
-  border-color: #693333;
-  background: #2a1b24;
+.empty {
+  padding: 30px 12px;
+  text-align: center;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.empty svg {
+  width: 30px;
+  height: 30px;
 }
 
 .leaflet-popup-content-wrapper,
@@ -354,16 +413,23 @@ a {
   font-size: 10px;
 }
 
-.leaflet-control-attribution a {
-  color: var(--muted);
-}
-
 .version {
   text-align: center;
-  font-size: 11px;
   color: #64748b;
+  font-size: 11px;
   line-height: 1.8;
   margin-top: 24px;
+}
+
+.danger-button {
+  color: #ef4444;
+  background: #2a1b24;
+  border-color: #693333;
+}
+
+@media(max-width: 370px) {
+  h1 { font-size: 17px; }
+  #connection { font-size: 9px; }
 }
 </style>
 </head>
@@ -376,87 +442,79 @@ a {
   </div>
   <div>
     <h1>ТРЕВОГА РФ</h1>
-    <div class="subtitle">
-      Гражданские оповещения
-    </div>
+    <div class="subtitle">Гражданские оповещения</div>
   </div>
+  <span id="connection">● Проверка</span>
 </header>
 
 <main>
 
-<!-- ГЛАВНАЯ -->
+<!-- КАРТА -->
 
 <div id="home" class="page active">
 
-  <div class="demo">
-    <span class="dot orange"></span>
-    ДЕМОНСТРАЦИОННЫЙ РЕЖИМ
-  </div>
+  <div class="demo">● ДЕМОНСТРАЦИОННЫЙ РЕЖИМ</div>
 
   <section>
     <div class="section-header">
       <h2>Карта регионов</h2>
-
-      <button class="icon-button"
-      id="reset-map"
-      aria-label="Сброс масштаба">
+      <button class="icon-button" id="reset-map" aria-label="Сброс карты">
         <i data-lucide="scan"></i>
       </button>
     </div>
 
+    <div class="search">
+      <i data-lucide="search"></i>
+      <input id="region-search" type="search" placeholder="Поиск региона..." aria-label="Поиск региона">
+    </div>
+
+    <div id="results"></div>
+
     <div id="map"></div>
 
-    <p id="map-status">
-      Загрузка карты...
-    </p>
+    <div class="notice" id="map-status">Загрузка карты...</div>
 
     <div class="legend">
-
       <div class="legend-item">
         <span class="dot orange"></span>
         Опасность БПЛА
       </div>
-
       <div class="legend-item">
         <span class="dot red"></span>
         Ракетная опасность
       </div>
-
       <div class="legend-item">
         <span class="dot purple"></span>
         Обе опасности
       </div>
-
       <div class="legend-item">
         <span class="dot green"></span>
         Официальный отбой
       </div>
-
       <div class="legend-item">
         <span class="dot gray"></span>
         Нет данных
       </div>
-
     </div>
 
     <div class="notice">
       Реальные предупреждения не подключены.
       Отсутствие данных не означает безопасность.
+      Цвета легенды приведены для демонстрации.
     </div>
+  </section>
 
+  <section>
+    <h2>Избранные регионы</h2>
+    <div id="favorites-list"></div>
   </section>
 
   <section>
     <h2>Последние оповещения</h2>
-
     <div class="test-warning">
-      Тестовые сообщения.
-      Не являются реальными предупреждениями.
+      Только вымышленные тестовые сообщения.
     </div>
-
-    <div id="home-alerts">
-      <div class="empty">Загрузка...</div>
-    </div>
+    <div id="home-alerts"></div>
   </section>
 
 </div>
@@ -464,75 +522,28 @@ a {
 <!-- ТРЕВОГИ -->
 
 <div id="alerts" class="page">
-
   <section>
-
     <h2>Оповещения</h2>
-
     <div class="test-warning">
-      Демонстрационный режим.
-      Все сообщения вымышлены.
+      Демонстрационный режим. Все сообщения вымышлены.
     </div>
-
-    <div class="filters" id="alert-filters">
-
-      <button class="filter active"
-      data-type="all">Все</button>
-
-      <button class="filter"
-      data-type="uav">БПЛА</button>
-
-      <button class="filter"
-      data-type="missile">Ракетная</button>
-
-      <button class="filter"
-      data-type="clear">Отбой</button>
-
-    </div>
-
-    <div id="all-alerts">
-      <div class="empty">Загрузка...</div>
-    </div>
-
+    <div class="filters" id="alert-filters"></div>
+    <div id="all-alerts"></div>
   </section>
-
 </div>
 
 <!-- ИСТОРИЯ -->
 
 <div id="history" class="page">
-
   <section>
-
     <h2>История оповещений</h2>
-
     <div class="test-warning">
       Только история тестовых сообщений.
       Реальных предупреждений здесь нет.
     </div>
-
-    <div class="filters" id="history-filters">
-
-      <button class="filter active"
-      data-type="all">Все</button>
-
-      <button class="filter"
-      data-type="uav">БПЛА</button>
-
-      <button class="filter"
-      data-type="missile">Ракетная</button>
-
-      <button class="filter"
-      data-type="clear">Отбой</button>
-
-    </div>
-
-    <div id="history-alerts">
-      <div class="empty">История пока пуста.</div>
-    </div>
-
+    <div class="filters" id="history-filters"></div>
+    <div id="history-alerts"></div>
   </section>
-
 </div>
 
 <!-- НАСТРОЙКИ -->
@@ -540,13 +551,11 @@ a {
 <div id="settings" class="page">
 
   <section>
-
     <h2>Соединение с сервером</h2>
 
     <div class="source">
       <span>Сервер API</span>
-      <span id="server-status"
-      class="source-status">Проверка...</span>
+      <span id="server-status" class="source-status">Проверка...</span>
     </div>
 
     <div class="source">
@@ -556,196 +565,170 @@ a {
 
     <div class="source">
       <span>Версия API</span>
-      <span id="api-version"
-      class="source-status">—</span>
+      <span id="api-version" class="source-status">—</span>
     </div>
 
     <div class="source">
       <span>Последняя проверка</span>
-      <span id="last-check"
-      class="source-status">—</span>
+      <span id="last-check" class="source-status">—</span>
     </div>
 
-    <button class="refresh-button"
-    id="refresh-api">
+    <button class="refresh-button" id="refresh-api">
       Проверить соединение
     </button>
-
   </section>
 
   <section>
-
     <h2>Источники информации</h2>
 
     <div class="source">
-      <a href="https://mchs.gov.ru/"
-      target="_blank" rel="noopener noreferrer">
-        МЧС России
-      </a>
-      <span class="source-status">
-        Не подключён
-      </span>
+      <a href="https://mchs.gov.ru/" target="_blank" rel="noopener noreferrer">МЧС России</a>
+      <span class="source-status">Не подключён</span>
     </div>
 
     <div class="source">
-      <a href="https://t.me/vrv_radar"
-      target="_blank" rel="noopener noreferrer">
-        ВРВ
-      </a>
-      <span class="source-status">
-        Не подключён
-      </span>
+      <a href="https://t.me/vrv_radar" target="_blank" rel="noopener noreferrer">ВРВ</a>
+      <span class="source-status">Не подключён</span>
     </div>
 
     <div class="source">
-      <a href="https://t.me/locatorru"
-      target="_blank" rel="noopener noreferrer">
-        Локатор России
-      </a>
-      <span class="source-status">
-        Не подключён
-      </span>
+      <a href="https://t.me/locatorru" target="_blank" rel="noopener noreferrer">Локатор России</a>
+      <span class="source-status">Не подключён</span>
     </div>
-
   </section>
 
   <section>
-
-    <h2>Хранение истории</h2>
+    <h2>Хранение данных</h2>
 
     <div class="source">
-      <span>Сохранено сообщений</span>
-      <span id="history-count"
-      class="source-status">0</span>
+      <span>Сообщений в истории</span>
+      <span id="history-count" class="source-status">0</span>
+    </div>
+
+    <div class="source">
+      <span>Избранных регионов</span>
+      <span id="favorites-count" class="source-status">0</span>
     </div>
 
     <div class="source">
       <span>Хранилище</span>
-      <span id="storage-status"
-      class="source-status">Локальное</span>
+      <span id="storage-status" class="source-status">Локальное</span>
     </div>
 
-    <button class="refresh-button danger-button"
-    id="clear-history">
+    <button class="refresh-button danger-button" id="clear-history">
       Очистить историю
     </button>
-
-    <div class="notice">
-      Тестовая история хранится в браузере
-      на этом устройстве.
-    </div>
-
   </section>
 
   <section>
+    <h2>Установка приложения</h2>
+    <div class="notice">
+      Откройте сайт в Safari, нажмите «Поделиться»
+      и выберите «На экран Домой».
+      Для работы требуется интернет.
+    </div>
+  </section>
 
+  <section>
     <h2>Telegram-бот</h2>
-
     <div class="empty">
       <i data-lucide="send"></i>
       <p>В разработке</p>
       Уведомления пока недоступны.
     </div>
-
   </section>
 
   <section>
-
     <h2>О приложении</h2>
-
     <div class="notice">
-      Тревога РФ — независимый
-      демонстрационный проект.
+      Тревога РФ — независимый демонстрационный проект.
       Не является официальным сервисом МЧС
-      и не заменяет официальные
-      системы оповещения.
+      и не заменяет официальные системы оповещения.
     </div>
-
   </section>
 
   <div class="version">
     ТРЕВОГА РФ<br>
-    Версия 2.3 · 2026
+    Версия 2.4 · 2026
   </div>
 
 </div>
 
 </main>
 
-<!-- НИЖНЕЕ МЕНЮ -->
-
 <nav>
-
-  <button class="nav-item active"
-  data-page="home">
+  <button class="nav-item active" data-page="home">
     <i data-lucide="map"></i>
     Карта
   </button>
 
-  <button class="nav-item"
-  data-page="alerts">
+  <button class="nav-item" data-page="alerts">
     <i data-lucide="bell"></i>
     Тревоги
   </button>
 
-  <button class="nav-item"
-  data-page="history">
+  <button class="nav-item" data-page="history">
     <i data-lucide="history"></i>
     История
   </button>
 
-  <button class="nav-item"
-  data-page="settings">
+  <button class="nav-item" data-page="settings">
     <i data-lucide="settings"></i>
     Настройки
   </button>
-
 </nav>
 
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 
 <script>
 
-if (window.lucide) {
-  lucide.createIcons();
-}
+const $ = id => document.getElementById(id);
+
+if (window.lucide) lucide.createIcons();
 
 let map;
+let regions = [];
+let favorites = [];
 
-const $ = id => document.getElementById(id);
+function readStorage(key, fallback) {
+  try {
+    return JSON.parse(localStorage.getItem(key)) ?? fallback;
+  } catch {
+    $('storage-status').textContent = 'Недоступно';
+    return fallback;
+  }
+}
+
+function writeStorage(key, value) {
+  try {
+    localStorage.setItem(key, JSON.stringify(value));
+  } catch {
+    $('storage-status').textContent = 'Недоступно';
+  }
+}
+
+const savedFavorites = readStorage('favorites24', []);
+
+if (Array.isArray(savedFavorites)) {
+  favorites = savedFavorites.filter(x => typeof x === 'string');
+}
 
 // НАВИГАЦИЯ
 
-document.querySelectorAll('.nav-item')
-.forEach(button => {
+document.querySelectorAll('.nav-item').forEach(button => {
+  button.onclick = () => {
+    document.querySelectorAll('.page, .nav-item')
+      .forEach(el => el.classList.remove('active'));
 
-  button.addEventListener('click', () => {
-
-    document.querySelectorAll('.page')
-    .forEach(page => {
-      page.classList.remove('active');
-    });
-
-    document.querySelectorAll('.nav-item')
-    .forEach(item => {
-      item.classList.remove('active');
-    });
-
-    const pageId = button.dataset.page;
-
-    $(pageId).classList.add('active');
+    $(button.dataset.page).classList.add('active');
     button.classList.add('active');
 
     window.scrollTo(0, 0);
 
-    if (pageId === 'home' && map) {
-      requestAnimationFrame(() => {
-        map.invalidateSize();
-      });
+    if (button.dataset.page === 'home' && map) {
+      requestAnimationFrame(() => map.invalidateSize());
     }
-
-  });
-
+  };
 });
 
 // КАРТА
@@ -753,14 +736,19 @@ document.querySelectorAll('.nav-item')
 const initialCenter = [64, 95];
 const initialZoom = 2;
 
+const normalStyle = {
+  color: '#64748b',
+  weight: 1.2,
+  fillColor: '#243247',
+  fillOpacity: 0.95
+};
+
 if (window.L) {
 
   map = L.map('map', {
-    zoomControl: true,
     minZoom: 1,
     maxZoom: 8,
-    zoomSnap: 0.5,
-    worldCopyJump: false
+    zoomSnap: 0.5
   }).setView(initialCenter, initialZoom);
 
   map.attributionControl.setPrefix(
@@ -771,102 +759,173 @@ if (window.L) {
     '<a href="https://www.naturalearthdata.com/">Natural Earth</a>'
   );
 
-  $('reset-map').addEventListener('click', () => {
+  $('reset-map').onclick = () => {
     map.setView(initialCenter, initialZoom);
-  });
-
-  const normalStyle = {
-    color: '#64748b',
-    weight: 1.2,
-    fillColor: '#243247',
-    fillOpacity: 0.95
   };
 
   const geoUrl =
-    'https://raw.githubusercontent.com/' +
-    'nvkelso/natural-earth-vector/master/' +
-    'geojson/ne_50m_admin_1_states_provinces.geojson';
+    'https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_50m_admin_1_states_provinces.geojson';
 
   fetch(geoUrl)
-  .then(response => {
+    .then(response => {
+      if (!response.ok) throw new Error('Map error');
+      return response.json();
+    })
+    .then(data => {
 
-    if (!response.ok) {
-      throw new Error('Ошибка карты');
-    }
+      L.geoJSON(data, {
+        filter: feature => feature.properties.adm0_a3 === 'RUS',
+        style: normalStyle,
 
-    return response.json();
+        onEachFeature: (feature, layer) => {
 
-  })
-  .then(data => {
+          const p = feature.properties;
+          const name = p.name_ru || p.name || 'Регион';
 
-    const regions = L.geoJSON(data, {
-
-      filter: feature =>
-        feature.properties.adm0_a3 === 'RUS',
-
-      style: normalStyle,
-
-      onEachFeature: (feature, layer) => {
-
-        const popup = document.createElement('div');
-
-        const title = document.createElement('strong');
-
-        title.textContent =
-          feature.properties.name_ru ||
-          feature.properties.name ||
-          'Регион';
-
-        const info = document.createElement('p');
-
-        info.textContent =
-          'Статус: нет актуальных данных';
-
-        popup.append(title, info);
-
-        layer.bindPopup(popup);
-
-        layer.on('mouseover', () => {
-          layer.setStyle({
-            color: '#cbd5e1',
-            fillColor: '#3b4d65',
-            weight: 2
+          regions.push({
+            name,
+            english: p.name || '',
+            layer
           });
-        });
 
-        layer.on('mouseout', () => {
-          layer.setStyle(normalStyle);
-        });
+          const popup = document.createElement('div');
 
-      }
+          const title = document.createElement('strong');
+          title.textContent = name;
 
-    }).addTo(map);
+          const info = document.createElement('p');
+          info.textContent = 'Статус: нет актуальных данных';
 
-    $('map-status').textContent =
-      regions.getLayers().length
-      ? 'Карта загружена. Нажмите на регион.'
-      : 'Границы регионов не найдены.';
+          popup.append(title, info);
+          layer.bindPopup(popup);
 
-  })
-  .catch(() => {
-    $('map-status').textContent =
-      'Ошибка загрузки карты.';
-  });
+          layer.on('mouseover', () => {
+            layer.setStyle({
+              color: '#cbd5e1',
+              fillColor: '#3b4d65',
+              weight: 2
+            });
+          });
+
+          layer.on('mouseout', () => {
+            layer.setStyle(normalStyle);
+          });
+        }
+
+      }).addTo(map);
+
+      regions.sort((a,b) => a.name.localeCompare(b.name, 'ru'));
+
+      $('map-status').textContent = regions.length
+        ? 'Карта загружена. Нажмите на регион.'
+        : 'Границы регионов не найдены.';
+
+      renderRegions();
+    })
+    .catch(() => {
+      $('map-status').textContent = 'Ошибка загрузки карты.';
+    });
 
 } else {
-
-  $('map-status').textContent =
-    'Библиотека карты недоступна.';
-
+  $('map-status').textContent = 'Библиотека карты недоступна.';
 }
 
-// ТЕСТОВЫЕ ДАННЫЕ
+// ПОИСК И ИЗБРАННОЕ
 
-const colors = {
-  uav: '#f59e0b',
-  missile: '#ef4444',
-  clear: '#22c55e'
-};
+function regionRow(region) {
+
+  const row = document.createElement('div');
+  row.className = 'region-row';
+
+  const name = document.createElement('button');
+  name.textContent = region.name;
+
+  name.onclick = () => {
+    if (!map) return;
+
+    map.fitBounds(region.layer.getBounds(), {
+      padding: [25,25],
+      maxZoom: 6
+    });
+
+    region.layer.openPopup();
+
+    $('map').scrollIntoView({
+      behavior: 'smooth',
+      block: 'center'
+    });
+  };
+
+  const star = document.createElement('button');
+  star.className = 'star';
+  star.textContent = favorites.includes(region.name) ? '★' : '☆';
+  star.setAttribute('aria-label', 'Избранное: ' + region.name);
+
+  star.onclick = () => {
+
+    if (favorites.includes(region.name)) {
+      favorites = favorites.filter(x => x !== region.name);
+    } else {
+      favorites.push(region.name);
+    }
+
+    writeStorage('favorites24', favorites);
+    renderRegions();
+  };
+
+  row.append(name, star);
+  return row;
+}
+
+function renderRegions() {
+
+  const query = $('region-search').value.trim().toLowerCase();
+
+  $('results').replaceChildren();
+  $('favorites-list').replaceChildren();
+
+  if (query) {
+
+    const found = regions.filter(region =>
+      region.name.toLowerCase().includes(query) ||
+      region.english.toLowerCase().includes(query)
+    );
+
+    if (!found.length) {
+      $('results').textContent = 'Регионы не найдены';
+    }
+
+    found.slice(0,30).forEach(region => {
+      $('results').append(regionRow(region));
+    });
+  }
+
+  const selected = regions.filter(region =>
+    favorites.includes(region.name)
+  );
+
+  if (!selected.length) {
+    $('favorites-list').textContent =
+      'Найдите регион через поиск и нажмите ☆.';
+    $('favorites-list').className = 'notice';
+  } else {
+    $('favorites-list').className = '';
+    selected.forEach(region => {
+      $('favorites-list').append(regionRow(region));
+    });
+  }
+
+  $('favorites-count').textContent = favorites.length;
+}
+
+$('region-search').addEventListener('input', renderRegions);
+
+renderRegions();
+
+// ТЕСТОВЫЕ ОПОВЕЩЕНИЯ
+
+const API =
+  'https://trevoga-rf-api.bezrukov1725.workers.dev';
 
 const labels = {
   uav: 'Опасность БПЛА',
@@ -874,386 +933,277 @@ const labels = {
   clear: 'Отбой опасности'
 };
 
-function validAlert(alert) {
-
-  return alert &&
-    alert.test === true &&
-    typeof alert.id === 'string' &&
-    typeof alert.region === 'string' &&
-    /^Тестовый регион №[0-9]+$/.test(alert.region) &&
-    Object.prototype.hasOwnProperty.call(
-      colors, alert.type
-    );
-
-}
+const colors = {
+  uav: '#f59e0b',
+  missile: '#ef4444',
+  clear: '#22c55e'
+};
 
 let currentAlerts = [];
 let alertFilter = 'all';
 let historyFilter = 'all';
-let serverError = false;
+let checking = false;
 
-// ЛОКАЛЬНАЯ ИСТОРИЯ
+function validAlert(a) {
+  return a &&
+    a.test === true &&
+    typeof a.id === 'string' &&
+    typeof a.region === 'string' &&
+    /^Тестовый регион №[0-9]+$/.test(a.region) &&
+    Object.prototype.hasOwnProperty.call(labels, a.type);
+}
 
-const STORAGE_KEY = 'trevoga_demo_history_v23';
-const SEEN_KEY = 'trevoga_demo_seen_v23';
+const historyKey = 'trevoga_demo_history_v23';
+const seenKey = 'trevoga_demo_seen_v23';
 
 const history = new Map();
 const seen = new Map();
 
-try {
+const savedHistory = readStorage(historyKey, []);
+const savedSeen = readStorage(seenKey, []);
 
-  const saved = JSON.parse(
-    localStorage.getItem(STORAGE_KEY) || '[]'
-  );
-
-  const savedSeen = JSON.parse(
-    localStorage.getItem(SEEN_KEY) || '[]'
-  );
-
-  if (Array.isArray(saved)) {
-
-    saved.filter(validAlert).forEach(alert => {
-
-      if (Number.isFinite(alert.receivedAt)) {
-        history.set(alert.id, alert);
-      }
-
-    });
-
-  }
-
-  if (Array.isArray(savedSeen)) {
-
-    savedSeen.forEach(entry => {
-
-      if (
-        Array.isArray(entry) &&
-        typeof entry[0] === 'string' &&
-        Number.isFinite(entry[1])
-      ) {
-        seen.set(entry[0], entry[1]);
-      }
-
-    });
-
-  }
-
-  history.forEach(alert => {
-    if (!seen.has(alert.id)) {
-      seen.set(alert.id, alert.receivedAt);
+if (Array.isArray(savedHistory)) {
+  savedHistory.filter(validAlert).forEach(a => {
+    if (Number.isFinite(a.receivedAt)) {
+      history.set(a.id, a);
+      seen.set(a.id, a.receivedAt);
     }
   });
-
-} catch (error) {
-
-  $('storage-status').textContent =
-    'Хранилище недоступно';
-
 }
 
-function persistHistory() {
-
-  try {
-
-    localStorage.setItem(
-      STORAGE_KEY,
-      JSON.stringify(Array.from(history.values()))
-    );
-
-    localStorage.setItem(
-      SEEN_KEY,
-      JSON.stringify(Array.from(seen.entries()))
-    );
-
-    $('storage-status').textContent = 'Локальное';
-
-  } catch (error) {
-
-    $('storage-status').textContent =
-      'Только до перезагрузки';
-
-  }
-
-}
-
-function saveHistory(alerts) {
-
-  const now = Date.now();
-
-  const unique = new Map();
-
-  alerts.forEach(alert => {
-
-    if (!seen.has(alert.id)) {
-
-      seen.set(alert.id, now);
-
-      history.set(alert.id, {
-        ...alert,
-        receivedAt: now
-      });
-
+if (Array.isArray(savedSeen)) {
+  savedSeen.forEach(entry => {
+    if (
+      Array.isArray(entry) &&
+      typeof entry[0] === 'string' &&
+      Number.isFinite(entry[1])
+    ) {
+      seen.set(entry[0], entry[1]);
     }
-
-    unique.set(alert.id, {
-      ...alert,
-      receivedAt: seen.get(alert.id)
-    });
-
   });
-
-  currentAlerts = Array.from(unique.values());
-
-  persistHistory();
-
 }
 
-// СОЗДАНИЕ КАРТОЧЕК
+function persist() {
+  writeStorage(historyKey, [...history.values()]);
+  writeStorage(seenKey, [...seen.entries()]);
+}
 
-function createAlertCard(alert) {
+function makeCard(a) {
 
-  const card = document.createElement('article');
-
+  const card = document.createElement('div');
   card.className = 'alert-card';
-
-  card.style.setProperty(
-    '--alert-color',
-    colors[alert.type]
-  );
+  card.style.setProperty('--alert-color', colors[a.type]);
 
   const top = document.createElement('div');
   top.className = 'alert-top';
 
   const title = document.createElement('span');
   title.className = 'alert-title';
-  title.textContent = labels[alert.type];
+  title.textContent = labels[a.type];
 
-  const badge = document.createElement('span');
-  badge.className = 'test-label';
-  badge.textContent = 'ТЕСТ';
+  const test = document.createElement('span');
+  test.className = 'test-label';
+  test.textContent = 'ТЕСТ';
 
-  top.append(title, badge);
+  top.append(title, test);
 
   const region = document.createElement('div');
   region.className = 'alert-region';
-  region.textContent = alert.region;
+  region.textContent = a.region;
 
   const time = document.createElement('div');
   time.className = 'alert-time';
-
-  time.textContent =
-    'Получено: ' +
-    new Date(alert.receivedAt)
-    .toLocaleString('ru-RU');
+  time.textContent = 'Получено: ' +
+    new Date(a.receivedAt).toLocaleString('ru-RU');
 
   const source = document.createElement('div');
   source.className = 'alert-source';
-
-  source.textContent =
-    'Источник: демонстрационные данные';
+  source.textContent = 'Источник: демонстрационные данные';
 
   card.append(top, region, time, source);
 
   return card;
-
 }
 
-function renderAlerts(containerId, alerts, message) {
+function renderList(id, items, filter) {
 
-  const container = $(containerId);
-
+  const container = $(id);
   container.replaceChildren();
 
-  if (!alerts.length) {
+  const filtered = items.filter(a =>
+    filter === 'all' || a.type === filter
+  );
+
+  if (!filtered.length) {
 
     const empty = document.createElement('div');
-
     empty.className = 'empty';
+    empty.textContent = 'Нет тестовых сообщений';
 
-    empty.textContent =
-      message || 'Нет тестовых сообщений.';
-
-    container.appendChild(empty);
-
+    container.append(empty);
     return;
-
   }
 
-  alerts.forEach(alert => {
-    container.appendChild(createAlertCard(alert));
-  });
-
-}
-
-function filterAlerts(alerts, filter) {
-
-  return filter === 'all'
-    ? alerts
-    : alerts.filter(alert => alert.type === filter);
-
+  filtered.forEach(a => container.append(makeCard(a)));
 }
 
 function renderAll() {
 
-  const message = serverError
-    ? 'Сервер недоступен. Данные не получены.'
-    : 'Нет подходящих тестовых сообщений.';
+  renderList('home-alerts', currentAlerts.slice(0,3), 'all');
 
-  renderAlerts(
-    'home-alerts',
-    currentAlerts.slice(0, 5),
-    message
-  );
+  renderList('all-alerts', currentAlerts, alertFilter);
 
-  renderAlerts(
-    'all-alerts',
-    filterAlerts(currentAlerts, alertFilter),
-    message
-  );
-
-  const saved = Array.from(history.values())
-    .sort((a, b) => b.receivedAt - a.receivedAt);
-
-  renderAlerts(
+  renderList(
     'history-alerts',
-    filterAlerts(saved, historyFilter),
-    'Нет сохранённых тестовых сообщений.'
+    [...history.values()].reverse(),
+    historyFilter
   );
 
   $('history-count').textContent = history.size;
-
 }
 
-// ФИЛЬТРЫ
+function setupFilters(id, isHistory) {
 
-function setupFilters(containerId, callback) {
+  const options = [
+    ['all', 'Все'],
+    ['uav', 'БПЛА'],
+    ['missile', 'Ракетная'],
+    ['clear', 'Отбой']
+  ];
 
-  const buttons = $(containerId)
-    .querySelectorAll('.filter');
+  options.forEach(([type, label]) => {
 
-  buttons.forEach(button => {
+    const button = document.createElement('button');
 
-    button.addEventListener('click', () => {
+    button.className = 'filter' +
+      (type === 'all' ? ' active' : '');
 
-      buttons.forEach(item => {
-        item.classList.remove('active');
-      });
+    button.textContent = label;
+
+    button.onclick = () => {
+
+      $(id).querySelectorAll('button')
+        .forEach(b => b.classList.remove('active'));
 
       button.classList.add('active');
 
-      callback(button.dataset.type);
+      if (isHistory) {
+        historyFilter = type;
+      } else {
+        alertFilter = type;
+      }
 
       renderAll();
+    };
 
-    });
-
+    $(id).append(button);
   });
-
 }
 
-setupFilters('alert-filters', type => {
-  alertFilter = type;
-});
+setupFilters('alert-filters', false);
+setupFilters('history-filters', true);
 
-setupFilters('history-filters', type => {
-  historyFilter = type;
-});
+$('clear-history').onclick = () => {
 
-// ОЧИСТКА ИСТОРИИ
-
-$('clear-history').addEventListener('click', () => {
-
-  if (!confirm('Очистить тестовую историю?')) {
-    return;
-  }
+  if (!confirm('Очистить тестовую историю?')) return;
 
   history.clear();
-
-  // Сохраняем идентификаторы уже полученных
-  // сообщений, чтобы они не вернулись в историю
-  // при следующей проверке.
-
-  persistHistory();
+  persist();
   renderAll();
+};
 
-});
+// СОЕДИНЕНИЕ С ТЕСТОВЫМ API
 
-// СОЕДИНЕНИЕ С API
+function setConnection(online) {
 
-const API_URL =
-  'https://trevoga-rf-api.bezrukov1725.workers.dev/';
+  const color = online ? '#22c55e' : '#ef4444';
 
-let checking = false;
+  $('connection').textContent =
+    online ? '● API онлайн' : '● API офлайн';
+
+  $('connection').style.color = color;
+
+  $('server-status').textContent =
+    online ? '● Онлайн' : '● Недоступен';
+
+  $('server-status').style.color = color;
+}
 
 async function checkServer() {
 
   if (checking) return;
 
   checking = true;
-
   $('refresh-api').disabled = true;
-
-  $('server-status').textContent = 'Проверка...';
-
-  $('server-status').className = 'source-status';
 
   const controller = new AbortController();
 
-  const timeout = setTimeout(() => {
-    controller.abort();
-  }, 10000);
+  const timeout = setTimeout(
+    () => controller.abort(), 10000
+  );
 
   try {
 
-    const response = await fetch(API_URL, {
+    const response = await fetch(API, {
       cache: 'no-store',
       signal: controller.signal
     });
 
-    if (!response.ok) {
-      throw new Error('Ошибка сервера');
-    }
+    if (!response.ok) throw new Error('API error');
 
     const data = await response.json();
 
     if (data.status !== 'online') {
-      throw new Error('Сервер недоступен');
+      throw new Error('API offline');
     }
 
-    $('server-status').textContent = '● Онлайн';
-
-    $('server-status').className =
-      'source-status online';
+    setConnection(true);
 
     $('api-version').textContent =
-      data.version || '—';
+      String(data.version || '—');
 
-    // Принимаются только вымышленные
-    // демонстрационные сообщения.
+    currentAlerts = [];
 
-    const demoAlerts =
+    if (
       data.mode === 'demo' &&
       data.liveData === false &&
       Array.isArray(data.demoAlerts)
-      ? data.demoAlerts.filter(validAlert)
-      : [];
+    ) {
 
-    serverError = false;
+      const now = Date.now();
 
-    saveHistory(demoAlerts);
+      currentAlerts = data.demoAlerts
+        .filter(validAlert)
+        .slice(0,100)
+        .map(a => {
 
-  } catch (error) {
+          const isNew = !seen.has(a.id);
 
-    serverError = true;
-    currentAlerts = [];
+          if (isNew) seen.set(a.id, now);
 
-    $('server-status').textContent =
-      '● Недоступен';
+          const item = {
+            id: a.id,
+            region: a.region,
+            type: a.type,
+            test: true,
+            receivedAt: seen.get(a.id)
+          };
 
-    $('server-status').className =
-      'source-status offline';
+          if (isNew) history.set(item.id, item);
+
+          return item;
+        });
+
+      persist();
+    }
+
+  } catch {
+
+    setConnection(false);
 
     $('api-version').textContent = '—';
+
+    currentAlerts = [];
 
   } finally {
 
@@ -1267,14 +1217,10 @@ async function checkServer() {
     $('refresh-api').disabled = false;
 
     renderAll();
-
   }
-
 }
 
-$('refresh-api').addEventListener(
-  'click', checkServer
-);
+$('refresh-api').onclick = checkServer;
 
 renderAll();
 checkServer();
