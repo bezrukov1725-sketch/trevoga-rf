@@ -1,0 +1,1 @@
+{"name": "Тревога РФ — демонстрация", "short_name": "Тревога РФ", "start_url": "./index.html?v=2901", "scope": "./", "display": "standalone", "background_color": "#111827", "theme_color": "#111827", "icons": [{"src": "icon.png", "sizes": "180x180", "type": "image/png"}]}
